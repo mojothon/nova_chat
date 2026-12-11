@@ -164,8 +164,15 @@ curl -s -X POST http://127.0.0.1:8091/api/chat \
 
 发布包托管在 [prefix.dev `mojo-force` channel](https://prefix.dev/channels/mojo-force)：
 
+先在 `pixi.toml` 的 `[channels]` 中加入频道，再添加依赖：
+
+```toml
+[channels]
+- https://prefix.dev/mojo-force
+```
+
 ```bash
-pixi add -c https://prefix.dev/mojo-force nova_chat
+pixi add nova_chat
 ```
 
 ## 打包发布
