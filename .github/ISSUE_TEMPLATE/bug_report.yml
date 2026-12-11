@@ -1,0 +1,67 @@
+name: Bug report
+description: Report a reproducible problem in nova_chat
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. Please include the smallest reproducible case; screenshots and logs help a lot.
+  - type: input
+    id: version
+    attributes:
+      label: Version / commit
+      description: `nova_chat` version or the commit you are running
+      placeholder: "0.2.0"
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Backend (Mojo / Nova)
+        - Frontend (Next.js)
+        - Build / packaging
+        - Docs
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. `pixi install && pixi run server`
+        2. Open http://localhost:3000
+        3. Send "你好"
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs / screenshots
+      description: Backend log, browser console, or screen recording
+      render: shell
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues for a duplicate
+          required: true
+        - label: I ran `pixi run test` and `pixi run smoke`
+          required: false

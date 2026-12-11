@@ -1,0 +1,52 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  background:
+    radial-gradient(
+      1200px 500px at 50% -100px,
+      rgb(37 99 235 / 0.08),
+      transparent
+    ),
+    #f8fafc;
+}
+
+/* Blinking caret shown on the assistant message while it streams. */
+.streaming-cursor::after {
+  content: "\258D";
+  margin-left: 1px;
+  color: rgb(37 99 235 / 0.7);
+  animation: streaming-blink 1s steps(2, start) infinite;
+}
+
+@keyframes streaming-blink {
+  to {
+    visibility: hidden;
+  }
+}
+
+/* Thin, unobtrusive scrollbars for the message list. */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+  background: rgb(30 41 59 / 0.15);
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: rgb(30 41 59 / 0.3);
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
